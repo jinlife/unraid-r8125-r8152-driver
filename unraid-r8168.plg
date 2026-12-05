@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
   <!ENTITY name      "r8168-driver">
   <!ENTITY author    "jinlife">
-  <!ENTITY version   "2026.01.04">
+  <!ENTITY version   "2026.12.05">
   <!ENTITY gitURL    "https://raw.githubusercontent.com/&author;/unraid-r8125-r8152-driver/main">
   <!ENTITY pluginURL "&gitURL;/unraid-r8168.plg">
   <!ENTITY plugin    "/boot/config/plugins/&name;">
@@ -13,6 +13,9 @@
 <PLUGIN  name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" min="6.11.5" support="https://forums.unraid.net/topic/141349-plugin-realtek-r8125-r8168-and-r8152-drivers/">
 
 <CHANGES>
+###2026.12.05
+- Don't remove blacklist if r8127 plugin is installed
+
 ###2026.01.04
 - Bump version to 8.055.00
 
@@ -46,7 +49,7 @@ if wget -q -nc --show-progress --progress=bar:force:noscroll -O "&packages;/${KE
     echo
     echo "---CHECKSUM ERROR!---"
     rm -rf &plugin; &emhttp;
-	if [ ! -f /boot/config/plugins/unraid-r8125.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8126.plg ]; then
+	if [ ! -f /boot/config/plugins/unraid-r8125.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8126.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8127.plg ]; then
       remove_blacklist_r8169
     fi
     exit 1
@@ -57,7 +60,7 @@ else
   echo
   echo "-----------------------Can't download RTL8168 package-----------------------"
   rm -rf &plugin; &emhttp;
-  if [ ! -f /boot/config/plugins/unraid-r8125.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8126.plg ]; then
+  if [ ! -f /boot/config/plugins/unraid-r8125.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8126.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8127.plg ]; then
     remove_blacklist_r8169
   fi
   exit 1
@@ -184,7 +187,7 @@ echo "--------------------------"
 echo "---Uninstalling RTL8168---"
 echo "--------------------------"
 # Remove plugin related files
-if [ ! -f /boot/config/plugins/unraid-r8125.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8126.plg ]; then
+if [ ! -f /boot/config/plugins/unraid-r8125.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8126.plg ] &amp;&amp; [ ! -f /boot/config/plugins/unraid-r8127.plg ]; then
   if [ "$(grep -v "blacklist" /boot/config/modprobe.d/r8169.conf 2>/dev/null)" ]; then
     sed -i '/blacklist r8169/d' /boot/config/modprobe.d/r8169.conf 2>/dev/null
   else
